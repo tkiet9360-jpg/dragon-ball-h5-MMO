@@ -54,11 +54,18 @@ export default class source extends SheetImges {
     }
 
     getUrlImg(name, folder = 'char') {
-        // check Sheet 
+        // Legacy public atlas entries.
         let sheet = this.checkSheet(name);
         if(sheet) return './assets/char/' + sheet.sheet + '.png';
 
         if(typeof name == 'number') name = name.toString();
+
+        // Frames in the expanded atlas index are stored inside a shared PNG.
+        // Return the atlas image path so the caller preloads it only once.
+        let atlas = this.listSheet.find(e => e.n == name);
+        if(!atlas) atlas = this.listBigSheet.find(e => e.n == name);
+        if(atlas) return './assets/sheet/' + atlas.t;
+
         return './assets/' + folder + '/' + name + '.png';
     }
 
