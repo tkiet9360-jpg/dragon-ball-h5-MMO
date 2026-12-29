@@ -121,7 +121,10 @@ export default class getAssetPixi extends objectMap {
         if(this.srcSheetPixi.length == i) 
         {
             txtLoad.visible = false;
-            this.loadAtlasIndex().then(() => this.loadAssetMapPreview()).catch(error => {\n                console.error('Atlas index load failed:', error);\n                this.loadAssetMapPreview();\n            });
+            this.loadAtlasIndex().then(() => this.loadAssetMapPreview()).catch(error => {
+                console.error('Atlas index load failed:', error);
+                this.loadAssetMapPreview();
+            });
             return false;
         }
 
