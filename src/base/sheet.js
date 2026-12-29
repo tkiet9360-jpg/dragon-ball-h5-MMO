@@ -6,10 +6,7 @@ export default class SheetImges extends Graphics {
         this.publicListSheet = [];
         this.insertSheet();
         this.srcSheet = ['dam'];
-        this.srcSheetPixi = [
-
-    
-            ];
+        this.srcSheetPixi = ['dam'];
         this.listSheet = []; // size use
         this.listBigSheet = []; // toàn bộ các sheet
         /**
