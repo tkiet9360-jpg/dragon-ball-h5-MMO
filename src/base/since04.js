@@ -81,6 +81,10 @@ class since04 extends source {
         }
 
 
+        // Mobile Safari: lower GPU load and heat while keeping desktop quality.
+        const mobileRenderer = /Mobi|iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+            || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
         this.app = new PIXI.Application({
             width: this.gameWidth - 0,
             height: this.gameHeight - 0,
@@ -90,15 +94,14 @@ class since04 extends source {
             //forceWebGL: true,
             powerPreference: "high-performance",
             // Cap device pixel ratio to reduce GPU memory and heat on high-DPI phones.
-            resolution: Math.min(window.devicePixelRatio || 1, 2),
+            resolution: Math.min(window.devicePixelRatio || 1, mobileRenderer ? 1.5 : 2),
             autoDensity: true,
             sharedTicker: true,
             roundPixels: true,
             legacy: false,
 
-            // The game does not need a preserved back buffer; keep the default for smoother rendering.
-            sharedTicker: true,
-            antialias: true,
+            // Avoid costly edge smoothing on phones; desktop keeps antialiasing.
+            antialias: !mobileRenderer,
 
 
         });
