@@ -16,7 +16,7 @@ export default class getAssetPixi extends objectMap {
     }
 
     loadAtlasIndex = async () => {
-        // Read atlas metadata only. PNG sheets are opened lazily by coverSheet().
+        // Read metadata only; the corresponding PNG is requested when a sprite is used.
         const atlasFiles = [
             'dam.json',
             'demo-0.json', 'demo-1.json', 'demo-2.json', 'demo-3.json', 'demo-4.json', 'demo-5.json',
@@ -28,34 +28,48 @@ export default class getAssetPixi extends objectMap {
         ];
 
         const index = [];
-        for (const file of atlasFiles) {
-            const response = await fetch('./assets/sheet/' + file);
-            if (!response.ok) throw new Error('Không tải được atlas: ' + file);
-            const data = await response.json();
-            const image = data.meta && data.meta.image;
-            if (!image || !data.frames) continue;
+        const names = new Set();
+        const duplicateNames = [];
+        const failedFiles = [];
 
-            Object.keys(data.frames).forEach(frameName => {
-                const frame = data.frames[frameName];
-                if (!frame || !frame.frame) return;
-                index.push({
-                    n: frameName.replace(/\\.png$/i, ''),
-                    t: image,
-                    x: frame.frame.x,
-                    y: frame.frame.y,
-                    w: frame.frame.w,
-                    h: frame.frame.h,
-                    rotated: !!frame.rotated
+        for (const file of atlasFiles) {
+            try {
+                const response = await fetch('./assets/sheet/' + file);
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const data = await response.json();
+                const image = data.meta && data.meta.image;
+                if (!image || !data.frames) continue;
+
+                Object.keys(data.frames).forEach(frameName => {
+                    const frame = data.frames[frameName];
+                    if (!frame || !frame.frame) return;
+                    const name = frameName.replace(/\.png$/i, '');
+                    if (names.has(name)) {
+                        duplicateNames.push(name);
+                        return;
+                    }
+                    names.add(name);
+                    index.push({
+                        n: name,
+                        t: image,
+                        x: frame.frame.x,
+                        y: frame.frame.y,
+                        w: frame.frame.w,
+                        h: frame.frame.h,
+                        rotated: !!frame.rotated
+                    });
                 });
-            });
+            } catch (error) {
+                failedFiles.push(file);
+                console.warn('Bỏ qua atlas lỗi:', file, error);
+            }
         }
 
         this.listBigSheet = index;
         this.listSheet = [];
         this.listSheetEmpty = [];
-        console.log('Atlas metadata ready:', index.length, 'frames from', atlasFiles.length, 'atlases');
+        console.log('Atlas metadata ready:', index.length, 'frames; duplicates:', duplicateNames.length, 'failed:', failedFiles.length);
     }
-
     loadAssetMapPreview = () => {
         let i = 0;
         let list = [];
