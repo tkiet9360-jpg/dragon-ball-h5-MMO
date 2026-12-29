@@ -255,8 +255,8 @@ class loadingView extends WarningViewclass {
                 this.loadGame.addChild(madeWith);
                 madeWith.alpha = 0;
                 TweenMax.to(madeWith, 1, { alpha: 1, onComplete: () => {
-                    self.WarningViewController();
-                    //self.ObjectCreatePageLoading();
+                    self.ObjectCreatePageLoading();
+                    // Đã bỏ màn hình WARNING, chuyển thẳng sang tải game.
                     
                 }});
             });
