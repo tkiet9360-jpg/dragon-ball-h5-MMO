@@ -15,6 +15,47 @@ export default class getAssetPixi extends objectMap {
         }
     }
 
+    loadAtlasIndex = async () => {
+        // Read atlas metadata only. PNG sheets are opened lazily by coverSheet().
+        const atlasFiles = [
+            'dam.json',
+            'demo-0.json', 'demo-1.json', 'demo-2.json', 'demo-3.json', 'demo-4.json', 'demo-5.json',
+            'khac-0.json', 'khac-1.json', 'khac-2.json', 'khac-3.json', 'khac-4.json', 'khac-5.json', 'khac-6.json',
+            'map-0.json', 'map-1.json', 'map-2.json',
+            'sin0.json', 'sin1.json', 'sin2.json', 'sin3.json', 'sin4.json', 'sin5.json',
+            'sin6.json', 'sin7.json', 'sin8.json', 'sin9.json', 'sin10.json', 'sin11.json',
+            'trangtri-0.json', 'trangtri-1.json'
+        ];
+
+        const index = [];
+        for (const file of atlasFiles) {
+            const response = await fetch('./assets/sheet/' + file);
+            if (!response.ok) throw new Error('Không tải được atlas: ' + file);
+            const data = await response.json();
+            const image = data.meta && data.meta.image;
+            if (!image || !data.frames) continue;
+
+            Object.keys(data.frames).forEach(frameName => {
+                const frame = data.frames[frameName];
+                if (!frame || !frame.frame) return;
+                index.push({
+                    n: frameName.replace(/\\.png$/i, ''),
+                    t: image,
+                    x: frame.frame.x,
+                    y: frame.frame.y,
+                    w: frame.frame.w,
+                    h: frame.frame.h,
+                    rotated: !!frame.rotated
+                });
+            });
+        }
+
+        this.listBigSheet = index;
+        this.listSheet = [];
+        this.listSheetEmpty = [];
+        console.log('Atlas metadata ready:', index.length, 'frames from', atlasFiles.length, 'atlases');
+    }
+
     loadAssetMapPreview = () => {
         let i = 0;
         let list = [];
@@ -66,7 +107,7 @@ export default class getAssetPixi extends objectMap {
         if(this.srcSheetPixi.length == i) 
         {
             txtLoad.visible = false;
-            this.loadAssetMapPreview();
+            this.loadAtlasIndex().then(() => this.loadAssetMapPreview()).catch(error => {\n                console.error('Atlas index load failed:', error);\n                this.loadAssetMapPreview();\n            });
             return false;
         }
 
