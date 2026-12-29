@@ -104,7 +104,7 @@ class since04 extends source {
         this.app.stage.name = "Dragon Boy H5 with Since04";
         globalThis.__PIXI_APP__ = this.app;
 
-        this.app.renderer.plugins.accessibility.destroy();
+        this.app.renderer.plugins?.accessibility?.destroy?.();
 
         // unlock fps 60 fps
 
