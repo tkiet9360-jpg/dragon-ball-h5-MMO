@@ -1,468 +1,63 @@
-
-<!-------html------->
-
+<!doctype html>
 <html lang="vi">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="theme-color" content="#F2462E">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<meta name="renderer" content="webkit">
-<meta name="force-rendering" content="webkit">
-<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-<meta name="msapplication-tap-highlight" content="no">
-<meta name="full-screen" content="yes">
-<meta name="x5-fullscreen" content="true">
-<meta name="360-fullscreen" content="true">
-
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="viewport" content="width=device-width, user-scalable=no">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimal-ui">
-
-<meta name="browsermode" content="application">
-<meta name="x5-page-mode" content="app">
-<meta name="keywords" content="Pokemon X,Pokemon Y,Pokemon Black, Pokemon White,Pokemon RPG,MMORPG, Pokemon MMORPG, Pokemon Online, Pokemon MMO, Pokemon Game, Online Pokemon Game, Pokemon, RPG , pokemon h5">
-<meta name="description" content="Web Game PokeMon MMO Play NOW.">
-<meta property="og:title" content="PokeMon Web Game">
-<meta property="og:description" content="PokeMon Burn - Trò chơi di chuyển tự do phưu lưu cùng bạn bè tổ đội v.v">
-<html itemscope itemtype="http://schema.org/Product">
-<meta itemprop="name" content="PokeMon H5 Online">
-<meta itemprop="description" content="PokeMOn H5- Trò chơi khám phá di chuyển phưu lưu cùng bạn bè online v.v">
-
+<meta name="description" content="Dragon Boy H5 - Ngọc Rồng Online">
+<title>Dragon Boy H5</title>
+<style>
+:root{color-scheme:dark;--cyan:#52e8ff;--blue:#287dff;--violet:#9c6bff;--panel:rgba(7,19,39,.92);--line:rgba(82,232,255,.25)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030916;color:#eafaff;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{min-height:100dvh}
+#app{position:fixed;inset:0;display:grid;grid-template-rows:54px minmax(0,1fr) 34px;background:radial-gradient(ellipse at 50% -10%,#173d72 0%,#0a1a34 38%,#030916 78%)}
+.topbar{z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 14px;padding-top:env(safe-area-inset-top);height:54px;background:linear-gradient(90deg,rgba(7,22,44,.97),rgba(10,18,45,.94));border-bottom:1px solid var(--line);box-shadow:0 5px 24px rgba(0,0,0,.25)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#55efff,#3678ff 58%,#9c6bff);color:#041226;font-weight:1000;font-size:17px;box-shadow:0 0 18px rgba(67,207,255,.35)}
+.brand-name{font-size:14px;font-weight:900;letter-spacing:1.1px;white-space:nowrap}
+.brand-sub{font-size:9px;color:#8dbbd1;letter-spacing:1.7px;margin-top:1px}
+.server-state{display:flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid rgba(73,238,185,.25);border-radius:20px;background:rgba(25,160,125,.1);font-size:10px;color:#8ef4d2;white-space:nowrap}
+.server-state:before{content:"";width:6px;height:6px;border-radius:50%;background:#43e5a8;box-shadow:0 0 9px #43e5a8}
+#game-stage{position:relative;min-width:0;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(35,105,174,.12),transparent 68%)}
+#game{position:relative;width:100%;height:100%;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent!important}
+#game canvas{display:block;max-width:100%;max-height:100%;touch-action:none;outline:none}
+.bottom-bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;background:rgba(4,13,28,.96);border-top:1px solid var(--line);color:#80b7cc;font-size:10px;letter-spacing:.7px}
+.bottom-bar .spark{color:var(--cyan);text-shadow:0 0 10px var(--cyan)}
+#game:empty:after{content:"ĐANG KHỞI TẠO THẾ GIỚI";font-size:11px;letter-spacing:2px;color:#78cde4;text-shadow:0 0 14px #2a9eff;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+@media(min-width:900px){#app{grid-template-rows:58px minmax(0,1fr) 36px}.topbar{height:58px;padding-left:22px;padding-right:22px}.brand-name{font-size:15px}}
+</style>
 </head>
-
-
-<body style="color: #03b1f5;">
-        <div id="desktop">
-
-        
-
-          <div id="background"></div>
-
-          <header class="menu-bar">
-            <nav class="menu">
-              <ul>
-                <li><a href="#">File</a></li>
-                <li><a href="#">Edit</a></li>
-                <li><a href="#">View</a></li>
-                <li><a href="#">Window</a></li>
-                <li><a href="#">Help</a></li>
-              </ul>
-            </nav>
-          </header>
-         
-          <div class="dock">
-            <div class="dock-container">
-              <li class="li-1">
-                <div class="name">Finder</div>
-                <img class="ico" src="https://uploads-ssl.webflow.com/5f7081c044fb7b3321ac260e/5f70853981255cc36b3a37af_finder.png" alt="" style="transform: scale(1) translateY(0px);">
-              </li>
-              <li class="li-2">
-                <div class="name">Siri</div>
-                <img class="ico" src="https://uploads-ssl.webflow.com/5f7081c044fb7b3321ac260e/5f70853ff3bafbac60495771_siri.png" alt="" style="transform: scale(1) translateY(0px);">
-              </li>
-             
-            </div>
-          </div>
-
-          <div class="window" id="window" >
-            <div class="title-bar" id="title_bar">
-              <div class="app-title" style="font-family:  'Arial';">Ngọc Rồng Online</div>
-              <div class="window-buttons">
-                <div class="window-button minimize-button">➖</div>
-
-                <div class="window-button minimize-button">□</div>
-                <div class="window-button close-button">X</div>
-              </div>
-            </div>
-            <div class="window-content" id="game" >
-              
-            </div>
-          </div>
-        </div>
-      
-</body>
-
+<body>
+<div id="app">
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">龍</div>
+    <div><div class="brand-name">DRAGON BOY H5</div><div class="brand-sub">ONLINE WORLD</div></div>
+  </div>
+  <div class="server-state">ONLINE</div>
+</header>
+<main id="game-stage" aria-label="Khu vực trò chơi">
+  <div id="game"></div>
+</main>
+<footer class="bottom-bar"><span class="spark">✦</span><span>DRAGON BOY</span><span>•</span><span>WATCH THE POWER AWAKEN</span><span class="spark">✦</span></footer>
+</div>
 <script src="https://code.createjs.com/1.0.0/createjs.min.js"></script>
 <script src="https://code.createjs.com/1.0.0/tweenjs.min.js"></script>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.msgpack.min.js"></script>
-<script defer  src="./src/assets/CDN/socketv4.js"></script>
+<script defer src="./src/assets/CDN/socketv4.js"></script>
 <script defer src="./src/assets/CDN/tween.umd.js"></script>
 <script defer src="./src/assets/CDN/pixi.js"></script>
 <script defer src="./src/assets/CDN/gsap.min.js"></script>
-<script defer   src="./src/assets/CDN/viewport.min.js"></script>
-<script defer type="text/javascript" src="./src/assets/CDN/input.js"></script>
+<script defer src="./src/assets/CDN/viewport.min.js"></script>
+<script defer src="./src/assets/CDN/input.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
 <script src="./src/assets/CDN/ghi.js"></script>
-
 <script src="./src/assets/CDN/loadFont.js"></script>
-
-
-
-
-
-
-
-
-<!----<script defer  src="./src/main.js" type="module" ></script>
-
-<script defer  src="./game.js" type="module" ></script>
-
-
--->
-
-<script defer  src="./src/main.js" type="module" ></script>
-
-
-
-
-<style>
-     /* Các kiểu dáng chung */
-html, body {
-  margin: 0;
-  padding: 0;
-}
-
-#desktop {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #f2f2f2;
-  overflow: hidden;
-}
-
-#background {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #03b1f5;
-}
-
-#taskbar {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 50px;
-  background-color: #333;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 0 10px;
-}
-
-.start-button {
-  width: 30px;
-  height: 30px;
-  background-color: #fffafa;
-  margin-right: 10px;
-}
-
-.window {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  max-width: 1025px;
- max-height: 635px;
- width: 100%;
- height: 100%;
-  background-color: #fff;
-  border: 0.5px solid #ccc;
-  transform: translate(-50%, -50%);
-
-}
-
-.title-bar {
-  height: 30px;
-  background-color: #ffffff;
-  color: #100808;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 10px;
-  cursor: move;
-
-}
-
-.app-title {
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.window-buttons {
-  display: flex;
-}
-
-.window-button {
-  width: 20px;
-  height: 20px;
-  text-align: center;
-  margin-left: 4px;
-  background-color: #ffffff;
-}
-
-.window-content {
-  width: 100%;
-  height: calc(100% - 30px);
-}
-
-
-</style>
-
-
-<script>
-    const windowElement = document.getElementById('title_bar');
-    const windowtab = document.getElementById('window');
-    let isDragging = false;
-    let offset = { x: 0, y: 0 };
-
-    // Xử lý sự kiện khi click chuột xuống
-    windowElement.addEventListener('mousedown', (event) => {
-      isDragging = true;
-      // Tính toán khoảng cách giữa vị trí chuột và vị trí cửa sổ
-      offset.x = event.clientX - windowtab.offsetLeft;
-      offset.y = event.clientY - windowtab.offsetTop;
-
-    });
-
-    // Xử lý sự kiện khi di chuyển chuột
-    window.addEventListener('mousemove', (event) => {
-      if (isDragging) {
-        // Cập nhật vị trí mới cho cửa sổ dựa trên vị trí chuột và khoảng cách đã tính toán
-        windowtab.style.left = event.clientX - offset.x + 'px';
-        windowtab.style.top = event.clientY - offset.y + 'px';
-      }
-    });
-
-    // Xử lý sự kiện khi nhả chuột
-    window.addEventListener('mouseup', () => {
-      isDragging = false;
-    });
-  </script>
-
-
-
-
-<style>
-   <style>
-
-
-    .menu-bar {
-  background-color: #f5f5f7;
-  height: 22px;
-}
-
-.menu {
-  display: flex;
-  align-items: center;
-  height: 100%;
-  padding: 0 10px;
-}
-
-.menu ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.menu ul li {
-  display: inline-block;
-  margin-right: 10px;
-}
-
-.menu ul li a {
-  text-decoration: none;
-  color: #000;
-  padding: 3px 8px;
-  border-radius: 3px;
-  transition: background-color 0.3s ease;
-}
-
-.menu ul li a:hover {
-  background-color: #dcdcdc;
-}
-
-.content {
-  padding: 20px;
-}
-
-.dock {
-  width: auto;
-  height: 60px;
-  border-radius: 16px;
-  display: flex;
-  justify-content: center;
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.dock .dock-container {
-  padding: 3px;
-  width: auto;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 16px;
-  background: rgba(83, 83, 83, 0.25);
-  backdrop-filter: blur(13px);
-  -webkit-backdrop-filter: blur(13px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-.dock .dock-container .li-bin {
-  margin-left: 20px;
-  border-left: 1.5px solid rgba(255, 255, 255, 0.4);
-  padding: 0px 10px;
-}
-.dock .dock-container .li-1::after {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-  content: &quot;&quot;;
-  bottom: 2px;
-}
-.dock .dock-container li {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 50px;
-  height: 50px;
-  vertical-align: bottom;
-  transition: 0.2s;
-  transform-origin: 50% 100%;
-}
-.dock .dock-container li:hover {
-  margin: 0px 13px 0px 13px;
-}
-.dock .dock-container li .name {
-  position: absolute;
-  top: -70px;
-  background: rgba(0, 0, 0, 0.5);
-  color: rgba(255, 255, 255, 0.9);
-  height: 10px;
-  padding: 10px 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 5px;
-  visibility: hidden;
-}
-.dock .dock-container li .name::after {
-  content: &quot;&quot;;
-  position: absolute;
-  bottom: -10px;
-  width: 0;
-  height: 0;
-  backdrop-filter: blur(13px);
-  -webkit-backdrop-filter: blur(13px);
-  border-left: 10px solid transparent;
-  border-right: 10px solid transparent;
-  border-top: 10px solid rgba(0, 0, 0, 0.5);
-}
-.dock .dock-container li .ico {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: 0.2s;
-}
-.dock .dock-container li .ico-bin {
-  width: 94% !important;
-  height: 94% !important;
-  object-fit: cover;
-  transition: 0.2s;
-}
-.dock .dock-container li .ico-bin:hover {
-  margin-left: 10px;
-}
-
-.li-1:hover .name {
-  visibility: visible !important;
-}
-
-.li-2:hover .name {
-  visibility: visible !important;
-}
-
-.li-3:hover .name {
-  visibility: visible !important;
-}
-
-.li-4:hover .name {
-  visibility: visible !important;
-}
-
-.li-5:hover .name {
-  visibility: visible !important;
-}
-
-.li-6:hover .name {
-  visibility: visible !important;
-}
-
-.li-7:hover .name {
-  visibility: visible !important;
-}
-
-.li-8:hover .name {
-  visibility: visible !important;
-}
-
-.li-9:hover .name {
-  visibility: visible !important;
-}
-
-.li-10:hover .name {
-  visibility: visible !important;
-}
-
-.li-11:hover .name {
-  visibility: visible !important;
-}
-
-.li-12:hover .name {
-  visibility: visible !important;
-}
-
-.li-13:hover .name {
-  visibility: visible !important;
-}
-
-.li-14:hover .name {
-  visibility: visible !important;
-}
-
-.li-15:hover .name {
-  visibility: visible !important;
-}
-</style>
-</style>
-
-
-<style id="dragon-neon-theme">
-:root{color-scheme:dark;--neon-cyan:#48eaff;--neon-blue:#3478ff;--neon-violet:#9b6cff}
-html,body{width:100%;height:100%;min-height:100%;margin:0!important;padding:0!important;overflow:hidden!important;background:#050b1b!important}
-body{color:#dffaff!important;font-family:Inter,system-ui,-apple-system,sans-serif!important}
-#desktop{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 0%,#142c58 0%,#09152f 42%,#030711 100%)!important}
-#background{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background:radial-gradient(circle at 18% 22%,rgba(43,151,255,.18),transparent 32%),radial-gradient(circle at 82% 76%,rgba(139,75,255,.16),transparent 34%),linear-gradient(135deg,#07152d 0%,#081126 48%,#100b29 100%)!important}
-#background:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(75,204,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(75,204,255,.055) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 90%);pointer-events:none}
-.menu-bar,.dock{display:none!important}
-#window.window{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
-#title_bar,.title-bar{display:none!important}
-#game.window-content{position:relative!important;width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;background:transparent!important;overflow:hidden!important}
-#game canvas{display:block;max-width:100%;max-height:100%;outline:none}
-@media(max-width:600px){#desktop,#window.window{width:100vw!important;height:100dvh!important}#game.window-content{height:100%!important}}
-</style>
-
+<script defer type="module" src="./src/main.js"></script>
+</body>
 </html>
