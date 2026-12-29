@@ -66,6 +66,13 @@ export default class source extends SheetImges {
         if(!atlas) atlas = this.listBigSheet.find(e => e.n == name);
         if(atlas) return './assets/sheet/' + atlas.t;
 
+        // Mob/NPC animation frames use "group_frame" names and live in modhd
+        // as "group-frame.png". Keep this on-demand: only frames referenced
+        // by the current map are requested.
+        if(/^\d+_\d+$/.test(name)) {
+            return './assets/modhd/' + name.replace('_', '-') + '.png';
+        }
+
         return './assets/' + folder + '/' + name + '.png';
     }
 
@@ -75,12 +82,18 @@ export default class source extends SheetImges {
         if(sheet) return sheet;
 
         if(typeof name == 'number') name = name.toString();
-        let src = PIXI.Texture.from('./assets/' + folder + '/' + name + '.png', {
+
+        // Mob/NPC frames are stored in modhd with a hyphen instead of underscore.
+        // The matching image is loaded only when the sprite is actually requested.
+        const imageUrl = /^\d+_\d+$/.test(name)
+            ? './assets/modhd/' + name.replace('_', '-') + '.png'
+            : './assets/' + folder + '/' + name + '.png';
+
+        return PIXI.Texture.from(imageUrl, {
             resourceOptions: {
                 createBitmap: false,
             },
         });
-        return src;
     }
 
     number_format = function(number) {
