@@ -49,6 +49,8 @@ export default class getAssetPixi extends objectMap {
                         return;
                     }
                     names.add(name);
+                    const sourceSize = frame.sourceSize || frame.frame;
+                    const spriteSourceSize = frame.spriteSourceSize || null;
                     index.push({
                         n: name,
                         t: image,
@@ -56,6 +58,13 @@ export default class getAssetPixi extends objectMap {
                         y: frame.frame.y,
                         w: frame.frame.w,
                         h: frame.frame.h,
+                        origW: sourceSize.w,
+                        origH: sourceSize.h,
+                        trimmed: frame.trimmed === true && !!spriteSourceSize,
+                        trimX: spriteSourceSize ? spriteSourceSize.x : 0,
+                        trimY: spriteSourceSize ? spriteSourceSize.y : 0,
+                        trimW: spriteSourceSize ? spriteSourceSize.w : frame.frame.w,
+                        trimH: spriteSourceSize ? spriteSourceSize.h : frame.frame.h,
                         rotated: !!frame.rotated
                     });
                 });
