@@ -60,7 +60,7 @@ export default class getAssetPixi extends objectMap {
                         h: frame.frame.h,
                         origW: sourceSize.w,
                         origH: sourceSize.h,
-                        trimmed: frame.trimmed === true && !!spriteSourceSize,
+                        trimmed: frame.trimmed !== false && !!spriteSourceSize,
                         trimX: spriteSourceSize ? spriteSourceSize.x : 0,
                         trimY: spriteSourceSize ? spriteSourceSize.y : 0,
                         trimW: spriteSourceSize ? spriteSourceSize.w : frame.frame.w,
