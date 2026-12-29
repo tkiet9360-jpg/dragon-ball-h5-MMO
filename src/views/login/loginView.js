@@ -16,8 +16,8 @@ class loginView extends activeAccountView {
 
         let background = new PIXI.Graphics();
         this.guestContainer.addChild(background);
-        background.beginFill(0xfee4c6, 1);
-        background.lineStyle(2, 0x6c4a00, 1);
+        background.beginFill(0x0b1f3a, 0.96);
+        background.lineStyle(3, 0xffc857, 1);
 
         let set = {
             width: 500,
@@ -47,13 +47,13 @@ class loginView extends activeAccountView {
             input: {
                 fontSize: '16px',
                 padding: '10px',
-                color: '#7a1125',
+                color: '#f4fbff',
                 width: background.width * 0.7,
                 height: background.height * 0.2,
             },
             box: {
-                default: { fill: 0xeec385, rounded: 12, stroke: { color: 0xfff6eb, width: 1 } },
-                focused: { fill: 0xa7f2ac, rounded: 12, stroke: { color: 0xfff6eb, width: 1 } },
+                default: { fill: 0x17365d, rounded: 12, stroke: { color: 0x42c5ff, width: 1 } },
+                focused: { fill: 0x24527d, rounded: 12, stroke: { color: 0xffc857, width: 2 } },
                 disabled: { fill: 0xDBDBDB, rounded: 12 }
 
             }
@@ -66,15 +66,15 @@ class loginView extends activeAccountView {
             input: {
                 fontSize: '16px',
                 padding: '10px',
-                color: '#26272E',
+                color: '#f4fbff',
                 type: 'password',
                 width: background.width * 0.7,
                 height: background.height * 0.2,
 
             },
             box: {
-                default: { fill: 0xeec385, rounded: 10, stroke: { color: 0xfff6eb, width: 1 } },
-                focused: { fill: 0xa7f2ac, rounded: 10, stroke: { color: 0xfff6eb, width: 1 } },
+                default: { fill: 0x17365d, rounded: 10, stroke: { color: 0x42c5ff, width: 1 } },
+                focused: { fill: 0x24527d, rounded: 10, stroke: { color: 0xffc857, width: 2 } },
                 disabled: { fill: 0xDBDBDB, rounded: 10 }
             }
         });
@@ -102,8 +102,8 @@ class loginView extends activeAccountView {
         }
 
         let buttonLogin = new PIXI.Graphics();
-        buttonLogin.lineStyle(2, 0x6c4a00, 1);
-        buttonLogin.beginFill(0xe57f3b, 1);
+        buttonLogin.lineStyle(2, 0xffe08a, 1);
+        buttonLogin.beginFill(0xffc857, 1);
         buttonLogin.drawRoundedRect(0, 0, background.width * 0.4, background.height * 0.2, 20);
         buttonLogin.endFill();
         buttonLogin.x = 0;
@@ -112,10 +112,10 @@ class loginView extends activeAccountView {
         buttonLogin.cursor = 'pointer';
         buttonLogin.zIndex = 100;
 
-        let btntext = new PIXI.Text('OK', {
+        let btntext = new PIXI.Text('VÀO GAME', {
             fontFamily: 'fontchinh',
             fontSize: 17,
-            fill: 0x532905,
+            fill: 0x10243d,
             align: 'center',
             fontWeight: 'bold',
         });
@@ -132,8 +132,8 @@ class loginView extends activeAccountView {
 
 
         let buttonRegister = new PIXI.Graphics();
-        buttonRegister.lineStyle(2, 0x6c4a00, 1);
-        buttonRegister.beginFill(0xe57f3b, 1);
+        buttonRegister.lineStyle(2, 0x42c5ff, 1);
+        buttonRegister.beginFill(0x17365d, 1);
         buttonRegister.drawRoundedRect(0, 0, background.width * 0.4, background.height * 0.2, 20);
         buttonRegister.endFill();
         buttonRegister.x = buttonLogin.width + background.width * 0.1;
