@@ -48,20 +48,37 @@ export default class SheetImges extends Graphics {
             }
 
             if(sheet) {
-                let src = PIXI.Texture.from('./assets/sheet/' + sheet.t + '', {
+                let src = PIXI.Texture.from('./assets/sheet/' + sheet.t, {
                     resourceOptions: {
                         createBitmap: false,
                     },
                 });
-                let run = new PIXI.Sprite(src);
-                if(sheet.rotated) {
-                    run.rotation = - Math.PI / 2;
-                }
 
+                // TexturePacker stores rotated frames with swapped packed dimensions.
+                // This follows the PixiJS v7 Spritesheet parser's frame/orig/trim rules.
+                let frame = new PIXI.Rectangle(
+                    sheet.x,
+                    sheet.y,
+                    sheet.rotated ? sheet.h : sheet.w,
+                    sheet.rotated ? sheet.w : sheet.h
+                );
+                let orig = new PIXI.Rectangle(
+                    0,
+                    0,
+                    sheet.origW || sheet.w,
+                    sheet.origH || sheet.h
+                );
+                let trim = sheet.trimmed
+                    ? new PIXI.Rectangle(sheet.trimX, sheet.trimY, sheet.trimW, sheet.trimH)
+                    : null;
 
-
-                let newsrc = new PIXI.Texture(run.texture, new PIXI.Rectangle(sheet.x, sheet.y, sheet.w, sheet.h));
-                return newsrc;
+                return new PIXI.Texture(
+                    src.baseTexture,
+                    frame,
+                    orig,
+                    trim,
+                    sheet.rotated ? 2 : 0
+                );
 
             } else {
                 this.listSheetEmpty.push(name);
