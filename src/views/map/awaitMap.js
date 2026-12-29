@@ -71,42 +71,37 @@ export default class awaitMap extends player {
 
 
 
+        // Resolve frame names to actual image URLs and deduplicate atlas PNGs.
+        const sources = [...new Set(array.map(element => this.getUrlImg(element)))];
         let i = 0;
         let txtLoad = this.loadGame.getChildByName('txtLoadgame');
-        
+
         let PromiseLoad = (src) => {
-            return new Promise((resolve, reject) => {
+            return new Promise((resolve) => {
                 txtLoad.visible = true;
                 if(PIXI.utils.TextureCache[src]) {
                     i++;
                     return resolve();
                 }
-                let load = this.load(src);
-                load.then(e => {
-                    // get kb of image
-                    let kb = e.length / 1024;
-                    kb = Math.round(kb * 100) / 100;
-                    i+=1;
-                    txtLoad.text = 'Đã tải '+i+'/'+(array.length-1)+' gói tài nguyên nhân vật... ';
+
+                this.load(src).then(e => {
+                    i += 1;
+                    txtLoad.text = 'Đã tải ' + i + '/' + sources.length + ' gói tài nguyên nhân vật... ';
                     txtLoad.x = this.gameWidth / 2 - txtLoad.width / 2;
                     resolve();
+                }).catch(error => {
+                    console.warn('Không tải được tài nguyên:', src, error);
+                    i += 1;
+                    resolve();
                 });
-
             });
-        }
+        };
 
-        let listLoad = [];
-        array.forEach(element => {
-            let src = this.getUrlImg(element);
-            listLoad.push(PromiseLoad(src));
-        }
-        );
-        let timeLoad = Date.now();
-        Promise.all(listLoad).then(e => {
-            console.log('load Sprite ('+array.length+'): '+(Date.now() - timeLoad)+'ms');
+        const timeLoad = Date.now();
+        Promise.all(sources.map(src => PromiseLoad(src))).then(() => {
+            console.log('load Sprite images (' + sources.length + '): ' + (Date.now() - timeLoad) + 'ms');
             txtLoad.visible = false;
             return this.successLoadGame();
         });
-
     }
 }
