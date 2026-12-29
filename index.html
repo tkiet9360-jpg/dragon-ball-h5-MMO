@@ -448,4 +448,21 @@ html, body {
 }
 </style>
 </style>
+
+
+<style id="dragon-neon-theme">
+:root{color-scheme:dark;--neon-cyan:#48eaff;--neon-blue:#3478ff;--neon-violet:#9b6cff}
+html,body{width:100%;height:100%;min-height:100%;margin:0!important;padding:0!important;overflow:hidden!important;background:#050b1b!important}
+body{color:#dffaff!important;font-family:Inter,system-ui,-apple-system,sans-serif!important}
+#desktop{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 0%,#142c58 0%,#09152f 42%,#030711 100%)!important}
+#background{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background:radial-gradient(circle at 18% 22%,rgba(43,151,255,.18),transparent 32%),radial-gradient(circle at 82% 76%,rgba(139,75,255,.16),transparent 34%),linear-gradient(135deg,#07152d 0%,#081126 48%,#100b29 100%)!important}
+#background:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(75,204,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(75,204,255,.055) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 90%);pointer-events:none}
+.menu-bar,.dock{display:none!important}
+#window.window{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
+#title_bar,.title-bar{display:none!important}
+#game.window-content{position:relative!important;width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;background:transparent!important;overflow:hidden!important}
+#game canvas{display:block;max-width:100%;max-height:100%;outline:none}
+@media(max-width:600px){#desktop,#window.window{width:100vw!important;height:100dvh!important}#game.window-content{height:100%!important}}
+</style>
+
 </html>
