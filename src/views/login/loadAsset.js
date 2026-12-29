@@ -195,9 +195,13 @@ export default class getAssetPixi extends objectMap {
             txtLoad.x = this.gameWidth / 2 - txtLoad.width / 2;
             i+=1;
             clearInterval(invalue);
-
             this.runPromiseAsset(max,txtLoad,i);
-        })
+        }).catch(error => {
+            console.error('Không tải được atlas Pixi:', name, error);
+            clearInterval(invalue);
+            i += 1;
+            this.runPromiseAsset(max,txtLoad,i);
+        });
 
     }
 }
