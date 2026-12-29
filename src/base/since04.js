@@ -89,13 +89,14 @@ class since04 extends source {
             //forceCanvas: false,
             //forceWebGL: true,
             powerPreference: "high-performance",
-            resolution: window.devicePixelRatio,
+            // Cap device pixel ratio to reduce GPU memory and heat on high-DPI phones.
+            resolution: Math.min(window.devicePixelRatio || 1, 2),
             autoDensity: true,
             sharedTicker: true,
             roundPixels: true,
             legacy: false,
 
-            preserveDrawingBuffer: true,
+            // The game does not need a preserved back buffer; keep the default for smoother rendering.
             sharedTicker: true,
             antialias: true,
 
