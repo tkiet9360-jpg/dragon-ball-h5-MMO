@@ -32,13 +32,26 @@ export default class getAssetPixi extends objectMap {
         const duplicateNames = [];
         const failedFiles = [];
 
-        for (const file of atlasFiles) {
-            try {
-                const response = await fetch('./assets/sheet/' + file);
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-                const data = await response.json();
+        // Fetch a few small JSON files at a time; never preload the atlas PNGs here.
+        for (let start = 0; start < atlasFiles.length; start += 4) {
+            const batch = atlasFiles.slice(start, start + 4);
+            const loaded = await Promise.all(batch.map(async file => {
+                try {
+                    const response = await fetch('./assets/sheet/' + file);
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    return { file, data: await response.json() };
+                } catch (error) {
+                    failedFiles.push(file);
+                    console.warn('Bỏ qua atlas lỗi:', file, error);
+                    return null;
+                }
+            }));
+
+            loaded.forEach(result => {
+                if (!result) return;
+                const data = result.data;
                 const image = data.meta && data.meta.image;
-                if (!image || !data.frames) continue;
+                if (!image || !data.frames) return;
 
                 Object.keys(data.frames).forEach(frameName => {
                     const frame = data.frames[frameName];
@@ -49,6 +62,7 @@ export default class getAssetPixi extends objectMap {
                         return;
                     }
                     names.add(name);
+
                     const sourceSize = frame.sourceSize || frame.frame;
                     const spriteSourceSize = frame.spriteSourceSize || null;
                     index.push({
@@ -68,10 +82,7 @@ export default class getAssetPixi extends objectMap {
                         rotated: !!frame.rotated
                     });
                 });
-            } catch (error) {
-                failedFiles.push(file);
-                console.warn('Bỏ qua atlas lỗi:', file, error);
-            }
+            });
         }
 
         this.listBigSheet = index;
