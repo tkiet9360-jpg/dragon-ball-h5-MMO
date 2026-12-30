@@ -60,8 +60,8 @@ class since04 extends source {
         // Use the real game viewport on every device; do not cap desktop or mobile size.
         this.mobi = /Mobi|iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
             || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        this.gameWidth = Math.max(1, Math.round(idGame.clientWidth || window.innerWidth));
-        this.gameHeight = Math.max(1, Math.round(idGame.clientHeight || window.innerHeight));
+        this.gameWidth = Math.max(1, Math.round(window.visualViewport?.width || window.innerWidth));
+        this.gameHeight = Math.max(1, Math.round(window.visualViewport?.height || window.innerHeight));
 
 
         // Mobile Safari: lower GPU load and heat while keeping desktop quality.
@@ -111,8 +111,8 @@ class since04 extends source {
 
         // Re-measure the actual game viewport after orientation changes and Safari UI changes.
         this.resizeGameViewport = () => {
-            const width = Math.max(1, Math.round(idGame.clientWidth || window.innerWidth));
-            const height = Math.max(1, Math.round(idGame.clientHeight || window.innerHeight));
+            const width = Math.max(1, Math.round(window.visualViewport?.width || window.innerWidth));
+            const height = Math.max(1, Math.round(window.visualViewport?.height || window.innerHeight));
             if (width !== this.gameWidth || height !== this.gameHeight) {
                 this.gameWidth = width;
                 this.gameHeight = height;
