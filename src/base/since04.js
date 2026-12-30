@@ -54,31 +54,14 @@ class since04 extends source {
 
 
     PixiGame() {
-        this.gameWidth = window.innerWidth;
-        this.gameHeight = window.innerHeight;
-        this.mobi = false;
-        if(/Mobi/.test(navigator.userAgent) && 'onorientationchange' in window) {
-            this.mobi = true;
-        } else {
-            this.gameWidth = window.innerWidth > 1025 ? 1025 : window.innerWidth;
-            this.gameHeight = window.innerHeight > 635 ? 635 : window.innerHeight;
-        }
+        const idGame = document.getElementById('game');
+        if (!idGame) throw new Error('Không tìm thấy vùng hiển thị game #game');
 
-        let idGame = document.getElementById('game');
-
-        if(this.mobi == true) {
-            if(this.gameHeight > 1025) {
-                this.gameHeight = 1025;
-
-                this.mobi = false;
-
-            }
-        }
-
-        if(this.checkSize(this.gameWidth, this.gameHeight)) {
-            this.gameWidth = idGame.offsetWidth;
-            this.gameHeight = idGame.offsetHeight;
-        }
+        // Use the real game viewport on every device; do not cap desktop or mobile size.
+        this.mobi = /Mobi|iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+            || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        this.gameWidth = Math.max(1, Math.round(idGame.clientWidth || window.innerWidth));
+        this.gameHeight = Math.max(1, Math.round(idGame.clientHeight || window.innerHeight));
 
 
         // Mobile Safari: lower GPU load and heat while keeping desktop quality.
@@ -116,14 +99,30 @@ class since04 extends source {
 
 
 
-        if(this.mobi) {
-            let elementwindow = document.getElementById('desktop');
-            if(elementwindow) {
-                elementwindow.style.display = 'none';
+        // Keep the canvas inside the same full-screen container on iPhone and desktop.
+        const canvas = this.app.view;
+        canvas.style.display = 'block';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.style.maxWidth = 'none';
+        canvas.style.maxHeight = 'none';
+        canvas.style.touchAction = 'none';
+        idGame.appendChild(canvas);
+
+        // Re-measure the actual game viewport after orientation changes and Safari UI changes.
+        this.resizeGameViewport = () => {
+            const width = Math.max(1, Math.round(idGame.clientWidth || window.innerWidth));
+            const height = Math.max(1, Math.round(idGame.clientHeight || window.innerHeight));
+            if (width !== this.gameWidth || height !== this.gameHeight) {
+                this.gameWidth = width;
+                this.gameHeight = height;
+                this.app.renderer.resize(width, height);
             }
-            document.body.appendChild(this.app.view);
-        } else {
-            idGame.appendChild(this.app.view);
+        };
+        window.addEventListener('resize', this.resizeGameViewport, { passive: true });
+        window.addEventListener('orientationchange', this.resizeGameViewport, { passive: true });
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', this.resizeGameViewport, { passive: true });
         }
 
     }
