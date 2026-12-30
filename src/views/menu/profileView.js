@@ -28,25 +28,28 @@ class profileView extends shopView {
         element.buttonMode = true;
         element.cursor = 'pointer';
 
-        // Use the same down/up sequence supported by the existing Pixi UI.
-        // Capture the gesture on the tab itself and stop it before it reaches
-        // the panel underneath (guild content was receiving the same touch).
-        let pressed = false;
+        // Fire once on pointerdown: the original Pixi controls use this
+        // event, while stopping propagation prevents the underlying panel
+        // or viewport from receiving the same touch and reopening its view.
+        let handled = false;
         element.on('pointerdown', (event) => {
-            pressed = true;
+            if (handled) return;
+            handled = true;
             if (event && event.stopPropagation) event.stopPropagation();
+            callback();
         });
         element.on('pointerup', (event) => {
             if (event && event.stopPropagation) event.stopPropagation();
-            if (!pressed) return;
-            pressed = false;
-            callback();
+            handled = false;
         });
-        element.on('pointerupoutside', (event) => {
-            if (event && event.stopPropagation) event.stopPropagation();
-            pressed = false;
+        element.on('pointerupoutside', () => {
+            handled = false;
+        });
+        element.on('pointercancel', () => {
+            handled = false;
         });
     }
+
     snowlyText = (txt, size, falmily = 'fontchinh', color, edit = false, mw = 0, mh = 0) => {
         let text = new PIXI.Text(txt, {
             fontSize: size,
