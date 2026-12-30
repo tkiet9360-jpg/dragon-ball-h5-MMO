@@ -28,25 +28,12 @@ class profileView extends shopView {
         element.buttonMode = true;
         element.cursor = 'pointer';
 
-        // Fire once on pointerdown: the original Pixi controls use this
-        // event, while stopping propagation prevents the underlying panel
-        // or viewport from receiving the same touch and reopening its view.
-        let handled = false;
-        element.on('pointerdown', (event) => {
-            if (handled) return;
-            handled = true;
+        // Do not rebuild the menu during pointerdown: on touch devices the
+        // subsequent pointerup can land on the newly-created panel underneath.
+        // Wait for the completed tap, then stop it before changing the view.
+        element.on('pointertap', (event) => {
             if (event && event.stopPropagation) event.stopPropagation();
             callback();
-        });
-        element.on('pointerup', (event) => {
-            if (event && event.stopPropagation) event.stopPropagation();
-            handled = false;
-        });
-        element.on('pointerupoutside', () => {
-            handled = false;
-        });
-        element.on('pointercancel', () => {
-            handled = false;
         });
     }
 
