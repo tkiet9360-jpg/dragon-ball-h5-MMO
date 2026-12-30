@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "KIỆT DRAGON BALL H5",
+  "short_name": "KIỆT DRAGON BALL",
+  "description": "Game Dragon Ball H5",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#050816",
+  "theme_color": "#050816",
+  "icons": [
+    {
+      "src": "./assets/char/micon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
