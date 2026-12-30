@@ -257,8 +257,8 @@ class Box extends detuView {
                         highlight.cursor = 'pointer';
                         highlight.on('pointertap', () => {
                             if (interactive[0] && interactive[0].emit) {
-                                interactive[0].emit('pointertap');
                                 interactive[0].emit('pointerdown');
+                                interactive[0].emit('pointerup');
                             }
                         });
                     }
