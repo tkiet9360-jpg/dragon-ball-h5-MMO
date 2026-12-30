@@ -43,8 +43,14 @@ export default class PtIndexView extends chatViewPT {
 
     boxNewBangHoi = () => {
         let my = this.my;
+        if (!this.banghoi || typeof this.banghoi !== 'object') this.banghoi = {};
+        this.banghoi.info = this.banghoi.info && typeof this.banghoi.info === 'object' ? this.banghoi.info : {};
+        this.banghoi.menber = Array.isArray(this.banghoi.menber) ? this.banghoi.menber : [];
+        this.banghoi.chat = Array.isArray(this.banghoi.chat) ? this.banghoi.chat : [];
+        this.banghoi.xinvao = Array.isArray(this.banghoi.xinvao) ? this.banghoi.xinvao : [];
         this.banghoi.tinnhan = 0;
-        if(!my || !my.skin || Number(my.skin.bangID) <= 0) return this.indexNoJoinPT();
+        if (!my || !my.skin || !(Number(my.skin.bangID) > 0)) return this.indexNoJoinPT();
+        if (!my.info || !my.info.coban) return this.indexNoJoinPT();
 
 
         this.closeBox();
@@ -75,7 +81,7 @@ export default class PtIndexView extends chatViewPT {
         level.y = gameInfo.height + sucmanh.height;
         info.addChild(level);
 
-        let desc = this.snowlyText('Thành viên: ' + this.banghoi.menber.length+'/'+this.banghoi.info.max , 15, 'Arial', 0xfefe00, false, head.width, head.height);
+        let desc = this.snowlyText('Thành viên: ' + this.banghoi.menber.length+'/'+(this.banghoi.info.max || 0) , 15, 'Arial', 0xfefe00, false, head.width, head.height);
         desc.y = gameInfo.height + sucmanh.height + level.height;
         info.addChild(desc);
 
@@ -184,7 +190,7 @@ export default class PtIndexView extends chatViewPT {
             timeago.y = slotheight * 0.1 ;
             background.addChild(timeago);
 
-            let removeHtml = element.text.replace(/(<([^>]+)>)/ig,"");
+            let removeHtml = String(element.text || '').replace(/(<([^>]+)>)/ig,"");
 
             let text = this.html(`<font color="black" style="font-size:14px">`+removeHtml+`</font>`);
            
