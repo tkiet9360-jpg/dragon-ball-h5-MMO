@@ -26,7 +26,8 @@ class profileView extends shopView {
     snowlyEvent = (element, callback) => {
         element.interactive = true;
         element.cursor = 'pointer';
-        element.on('pointerdown', () => {
+        element.on('pointertap', (event) => {
+            event.stopPropagation();
             callback();
         });
     }
