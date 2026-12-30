@@ -25,8 +25,12 @@ class profileView extends shopView {
     }
     snowlyEvent = (element, callback) => {
         element.interactive = true;
+        element.buttonMode = true;
         element.cursor = 'pointer';
-        element.on('pointerdown', () => {
+        // Fire navigation once after a complete tap, not on touch-start.
+        // Stop bubbling so the panel behind cannot process the same gesture.
+        element.on('pointertap', (event) => {
+            if (event && event.stopPropagation) event.stopPropagation();
             callback();
         });
     }
