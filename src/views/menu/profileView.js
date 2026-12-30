@@ -111,7 +111,14 @@ class profileView extends shopView {
         close.height = head.height * 0.4;
         close.x = head.width - close.width;
         head.addChild(close);
-        this.snowlyEvent(close, () => {
+        // Reliable close target for touch screens (including iPhone Safari).
+        // Use pointertap so the close action fires after a complete touch/click.
+        close.interactive = true;
+        close.buttonMode = true;
+        close.cursor = 'pointer';
+        close.hitArea = new PIXI.Rectangle(-12, -12, close.width + 24, close.height + 24);
+        close.on('pointertap', (event) => {
+            event?.stopPropagation?.();
             this.boxBaseClose();
         });
         return head;
