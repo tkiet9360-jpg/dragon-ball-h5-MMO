@@ -25,14 +25,8 @@ class profileView extends shopView {
     }
     snowlyEvent = (element, callback) => {
         element.interactive = true;
-        element.buttonMode = true;
         element.cursor = 'pointer';
-
-        // Do not rebuild the menu during pointerdown: on touch devices the
-        // subsequent pointerup can land on the newly-created panel underneath.
-        // Wait for the completed tap, then stop it before changing the view.
-        element.on('pointertap', (event) => {
-            if (event && event.stopPropagation) event.stopPropagation();
+        element.on('pointerdown', () => {
             callback();
         });
     }
