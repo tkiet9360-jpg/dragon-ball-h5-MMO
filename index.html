@@ -4,7 +4,10 @@
 <html lang="vi">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="theme-color" content="#F2462E">
+<meta name="theme-color" content="#050816">
+<meta name="apple-mobile-web-app-title" content="KIỆT DRAGON BALL">
+<link rel="apple-touch-icon" href="./assets/char/micon.png">
+<link rel="manifest" href="./manifest.webmanifest">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,8 +21,7 @@
 <meta name="360-fullscreen" content="true">
 
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="viewport" content="width=device-width, user-scalable=no">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimal-ui">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
 <meta name="browsermode" content="application">
 <meta name="x5-page-mode" content="app">
@@ -541,4 +543,14 @@ html,body{position:fixed!important;inset:0!important;width:100vw!important;heigh
 #game.window-content{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important}
 #game canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;display:block!important}
 @supports not (height:100dvh){html,body,#desktop,#window.window,#game.window-content{height:100vh!important;min-height:100vh!important}}
+</style>
+<style id="iphone-app-shell">
+:root{color-scheme:dark;background:#050816}
+html,body{background:#050816!important;overscroll-behavior:none!important;-webkit-text-size-adjust:100%!important}
+body{margin:0!important;padding:0!important;overflow:hidden!important;touch-action:manipulation}
+#desktop,#window.window,#game.window-content{background:#050816!important}
+#desktop{padding:0!important;margin:0!important}
+#window.window{border-radius:0!important;box-shadow:none!important}
+#game.window-content{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;box-sizing:border-box!important}
+@media (display-mode:standalone){html,body,#desktop,#window.window,#game.window-content{height:100dvh!important;min-height:100dvh!important}}
 </style>
