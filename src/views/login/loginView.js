@@ -6,91 +6,109 @@ class loginView extends activeAccountView {
         this.guestWelcome = new PIXI.Container();
         this.guestMenu = new PIXI.Container();
     }
+
     pageLogin() {
         this.guestContainer.removeChildren();
         clearInterval(this.InputSetInverti);
         this.loadGame.visible = false;
         this.guestContainer.visible = true;
 
-        this.guestContainer.addChild(this.createBackgroundMap());
+        // Keep the login scene on the complete game viewport.
+        const scene = this.createBackgroundMap();
+        scene.x = 0;
+        scene.y = 0;
+        this.guestContainer.addChild(scene);
 
-        let background = new PIXI.Graphics();
-        this.guestContainer.addChild(background);
+        const screenW = Math.max(1, this.gameWidth);
+        const screenH = Math.max(1, this.gameHeight);
+        const panelW = Math.min(500, screenW * 0.88);
+        const panelH = Math.min(270, screenH * 0.78);
+
+        const background = new PIXI.Graphics();
         background.beginFill(0x0b1f3a, 0.96);
         background.lineStyle(3, 0xffc857, 1);
-
-        let set = {
-            width: 500,
-            height: 200,
-        }
-        let bw = this.gameWidth * 1;
-        bw = bw >= this.gameWidth * 0.8 ? this.gameWidth * 0.8 : bw; // nếu khung lớn hơn 0,8 (căn cho ra giữa)
-        bw = bw > set.width ? set.width : bw; // nếu khung lớn hơn khung cài đặt
-        bw = bw < this.gameWidth * 0.5 ? this.gameWidth * 0.5 : bw; // nếu khung nhỏ hơn khung game
-
-        let bh = this.gameHeight * 0.5;
-        bh = bh > set.height ? set.height : bh; // nếu khung lớn hơn khung cài đặt
-
-
-
-
-        background.drawRoundedRect(0, 0, bw, bh, 10);
+        background.drawRoundedRect(0, 0, panelW, panelH, 16);
         background.endFill();
+        background.x = (screenW - panelW) / 2;
+        background.y = (screenH - panelH) / 2;
+        this.guestContainer.addChild(background);
 
-        background.x = this.gameWidth / 2 - background.width / 2;
-        background.y = this.gameHeight / 2 - background.height / 2;
+        const logo = this.CreateLogo(panelW * 0.72);
+        logo.x = (panelW - logo.width) / 2;
+        logo.y = 12;
+        background.addChild(logo);
 
-        let ContaiNerInput = new PIXI.Container();
-        background.addChild(ContaiNerInput);
+        const inputW = panelW * 0.78;
+        const inputH = Math.max(34, Math.min(44, panelH * 0.17));
+        const inputX = (panelW - inputW) / 2;
+        const inputY = Math.max(62, panelH * 0.31);
 
-        let usernameInput = new PIXI.TextInput({
+        const inputStyle = {
             input: {
                 fontSize: '16px',
-                padding: '10px',
+                padding: '8px',
                 color: '#f4fbff',
-                width: background.width * 0.7,
-                height: background.height * 0.2,
-            },
-            box: {
-                default: { fill: 0x17365d, rounded: 12, stroke: { color: 0x42c5ff, width: 1 } },
-                focused: { fill: 0x24527d, rounded: 12, stroke: { color: 0xffc857, width: 2 } },
-                disabled: { fill: 0xDBDBDB, rounded: 12 }
-
-            }
-        })
-        usernameInput.placeholder = 'Tên tài khoản'
-        ContaiNerInput.addChild(usernameInput);
-        usernameInput.text = this.username;
-
-        let passwordInput = new PIXI.TextInput({
-            input: {
-                fontSize: '16px',
-                padding: '10px',
-                color: '#f4fbff',
-                type: 'password',
-                width: background.width * 0.7,
-                height: background.height * 0.2,
-
+                width: inputW,
+                height: inputH,
             },
             box: {
                 default: { fill: 0x17365d, rounded: 10, stroke: { color: 0x42c5ff, width: 1 } },
                 focused: { fill: 0x24527d, rounded: 10, stroke: { color: 0xffc857, width: 2 } },
                 disabled: { fill: 0xDBDBDB, rounded: 10 }
             }
+        };
+
+        const usernameInput = new PIXI.TextInput(inputStyle);
+        usernameInput.placeholder = 'Tên tài khoản';
+        usernameInput.text = this.username || '';
+        usernameInput.x = inputX;
+        usernameInput.y = inputY;
+        background.addChild(usernameInput);
+
+        const passwordInput = new PIXI.TextInput({
+            input: { ...inputStyle.input, type: 'password' },
+            box: inputStyle.box
         });
-        passwordInput.placeholder = 'Mật khẩu'
-        passwordInput.y = usernameInput.height + background.height * 0.1;
-        passwordInput.htmlInput.setAttribute('type', 'password')
-        passwordInput.text = this.password;
-        ContaiNerInput.addChild(passwordInput);
+        passwordInput.placeholder = 'Mật khẩu';
+        passwordInput.htmlInput.setAttribute('type', 'password');
+        passwordInput.text = this.password || '';
+        passwordInput.x = inputX;
+        passwordInput.y = inputY + inputH + 12;
+        background.addChild(passwordInput);
 
-        ContaiNerInput.x = (background.width - (background.width * 0.7)) / 2;
-        ContaiNerInput.y = background.height * 0.3;
+        const buttonY = Math.min(panelH - 54, passwordInput.y + inputH + 14);
+        const buttonH = Math.max(36, Math.min(44, panelH * 0.17));
+        const gap = 12;
+        const buttonW = (panelW * 0.78 - gap) / 2;
 
-        let conTainerButtonLogin = new PIXI.Container();
-        background.addChild(conTainerButtonLogin);
+        const makeButton = (label, x, fill, stroke, textColor, onClick) => {
+            const button = new PIXI.Graphics();
+            button.lineStyle(2, stroke, 1);
+            button.beginFill(fill, 1);
+            button.drawRoundedRect(0, 0, buttonW, buttonH, 12);
+            button.endFill();
+            button.x = x;
+            button.y = buttonY;
+            button.interactive = true;
+            button.buttonMode = true;
+            button.cursor = 'pointer';
 
-        let ActionLogin = () => {
+            const text = new PIXI.Text(label, {
+                fontFamily: 'fontchinh',
+                fontSize: 15,
+                fill: textColor,
+                align: 'center',
+                fontWeight: 'bold',
+            });
+            text.x = (buttonW - text.width) / 2;
+            text.y = (buttonH - text.height) / 2;
+            button.addChild(text);
+            button.on('pointerdown', onClick);
+            background.addChild(button);
+            return button;
+        };
+
+        const actionLogin = () => {
             passwordInput.blur();
             usernameInput.blur();
             this.setCookie('username', usernameInput.text, 30);
@@ -98,86 +116,14 @@ class loginView extends activeAccountView {
             this.CreatedCookie();
             this.playSound('click');
             return this.CreateMainGuestGame();
+        };
 
-        }
-
-        let buttonLogin = new PIXI.Graphics();
-        buttonLogin.lineStyle(2, 0xffe08a, 1);
-        buttonLogin.beginFill(0xffc857, 1);
-        buttonLogin.drawRoundedRect(0, 0, background.width * 0.4, background.height * 0.2, 20);
-        buttonLogin.endFill();
-        buttonLogin.x = 0;
-        buttonLogin.y = 0;
-        buttonLogin.interactive = true;
-        buttonLogin.cursor = 'pointer';
-        buttonLogin.zIndex = 100;
-
-        let btntext = new PIXI.Text('VÀO GAME', {
-            fontFamily: 'fontchinh',
-            fontSize: 17,
-            fill: 0x10243d,
-            align: 'center',
-            fontWeight: 'bold',
-        });
-
-
-        btntext.x = buttonLogin.x + (buttonLogin.width - btntext.width) / 2;
-        btntext.y = buttonLogin.y + (buttonLogin.height - btntext.height) / 2;
-
-        buttonLogin.addChild(btntext);
-
-        buttonLogin.on('pointerdown', () => {
-            ActionLogin();
-        });
-
-
-        let buttonRegister = new PIXI.Graphics();
-        buttonRegister.lineStyle(2, 0x42c5ff, 1);
-        buttonRegister.beginFill(0x17365d, 1);
-        buttonRegister.drawRoundedRect(0, 0, background.width * 0.4, background.height * 0.2, 20);
-        buttonRegister.endFill();
-        buttonRegister.x = buttonLogin.width + background.width * 0.1;
-        buttonRegister.y = 0;
-        buttonRegister.interactive = true;
-        buttonRegister.buttonMode = true;
-        buttonRegister.on('pointerdown', () => {
-            console.log('register');
+        makeButton('VÀO GAME', panelW * 0.11, 0xffc857, 0xffe08a, 0x10243d, actionLogin);
+        makeButton('QUÊN MẬT KHẨU', panelW * 0.11 + buttonW + gap, 0x17365d, 0x42c5ff, 0xf4fbff, () => {
             this.playSound('click');
-            this.notice("Vui lòng vào trang chủ của trò chơi để quên mật khẩu.");
+            this.notice('Vui lòng vào trang chủ của trò chơi để quên mật khẩu.');
         });
-
-        let buttonRegisterText = new PIXI.Text('Forget Pass?', {
-            fontFamily: 'fontchinh',
-            fontSize: 14,
-            fill: 0x532905,
-            align: 'center'
-        });
-
-        buttonRegisterText.x = (buttonRegister.width - buttonRegisterText.width) / 2;
-        buttonRegisterText.y = buttonRegister.y + (buttonRegister.height - buttonRegisterText.height) / 2;
-
-
-        buttonRegister.addChild(buttonRegisterText);
-
-
-
-        conTainerButtonLogin.addChild(buttonLogin, buttonRegister);
-
-
-
-        conTainerButtonLogin.x = (background.width - (buttonLogin.width + buttonRegister.width + background.width * 0.1)) / 2;
-        conTainerButtonLogin.y = background.height + background.height * 0.1;
-
-
-        let logo = this.CreateLogo(background.width);
-        logo.x = background.width / 2 - logo.width / 2;
-        logo.y = 0 - logo.height + logo.height / 2;
-        background.addChild(logo);
-
-
-
     }
-
 }
 
 export default loginView;
