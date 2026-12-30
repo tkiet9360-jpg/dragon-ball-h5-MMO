@@ -27,11 +27,24 @@ class profileView extends shopView {
         element.interactive = true;
         element.buttonMode = true;
         element.cursor = 'pointer';
-        // Fire navigation once after a complete tap, not on touch-start.
-        // Stop bubbling so the panel behind cannot process the same gesture.
-        element.on('pointertap', (event) => {
+
+        // Use the same down/up sequence supported by the existing Pixi UI.
+        // Capture the gesture on the tab itself and stop it before it reaches
+        // the panel underneath (guild content was receiving the same touch).
+        let pressed = false;
+        element.on('pointerdown', (event) => {
+            pressed = true;
             if (event && event.stopPropagation) event.stopPropagation();
+        });
+        element.on('pointerup', (event) => {
+            if (event && event.stopPropagation) event.stopPropagation();
+            if (!pressed) return;
+            pressed = false;
             callback();
+        });
+        element.on('pointerupoutside', (event) => {
+            if (event && event.stopPropagation) event.stopPropagation();
+            pressed = false;
         });
     }
     snowlyText = (txt, size, falmily = 'fontchinh', color, edit = false, mw = 0, mh = 0) => {
