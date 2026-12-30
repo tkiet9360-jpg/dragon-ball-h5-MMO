@@ -1,7 +1,7 @@
 {
     "name": "Dragon Ball H5",
     "version": "0.0.1",
-    "server": "https://dragon-boy-h5-online-ym0j.onrender.com",
+    "server": "https://dragon-ball-h5-server.onrender.com",
     "srcSheet": ["dam"],
     "font": {
         "PatrickHandSCRegular": "PatrickHandSC-Regular",
