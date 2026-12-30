@@ -216,54 +216,63 @@ class Box extends detuView {
         }
 
         eventGame();
-        // Use Pixi's tap gesture instead of a wall-clock threshold.
-        // iOS Safari can deliver slower pointer sequences; the old <200ms
-        // test treated valid taps as scrolls and silently ignored menu actions.
-        viewport.on('pointerdown', () => {
+        let pointerStartTime = 0;
+        let pointerEndTime = 0;
+
+        viewport.on('pointerdown', (event) => {
+            pointerStartTime = Date.now();
             this.conTro = 0;
+
+
+
         });
 
-        viewport.on('pointertap', (event) => {
-            const globalPoint = event.data && event.data.global
-                ? event.data.global
-                : event.global;
-            if (!globalPoint) return;
-
-            const pointMenu = hienthinoidung.toLocal(new PIXI.Point(globalPoint.x, globalPoint.y));
-            pointMenu.x = Math.round(pointMenu.x);
-            pointMenu.y = Math.round(pointMenu.y);
-            const children = hienthinoidung.children.filter(e => e.name === 'since04KEY');
-
-            for (let i = 0; i < children.length; i++) {
-                const oldHighlight = children[i].getChildByName('xanhle');
-                if (oldHighlight) children[i].removeChild(oldHighlight);
-            }
-
-            for (let i = 0; i < children.length; i++) {
-                const child = children[i];
-                if (child.x <= pointMenu.x && pointMenu.x <= child.x + child.width
-                    && child.y <= pointMenu.y && pointMenu.y <= child.y + child.height) {
-                    point = i;
-                    const highlight = new PIXI.Graphics();
-                    highlight.beginFill(0xf8fe4a, 0.5);
-                    highlight.drawRoundedRect(0, 0, child.width, child.height, 0);
-                    highlight.endFill();
-                    highlight.name = 'xanhle';
-                    child.addChild(highlight);
-
-                    const interactive = self.getAllInteractiveChildren(child);
-                    if (interactive.length > 0) {
-                        highlight.interactive = true;
-                        highlight.cursor = 'pointer';
-                        highlight.on('pointertap', () => {
-                            if (interactive[0] && interactive[0].emit) {
-                                interactive[0].emit('pointerdown');
-                                interactive[0].emit('pointerup');
-                            }
-                        });
-                    }
-                    break;
+        viewport.on("pointerup", function(event) {
+            pointerEndTime = Date.now();
+            if(pointerEndTime - pointerStartTime < 200) {
+                let x = event.data.global.x;
+                let y = event.data.global.y;
+                let pointMenu = hienthinoidung.toLocal(new PIXI.Point(x, y));
+                pointMenu.x = Math.round(pointMenu.x);
+                pointMenu.y = Math.round(pointMenu.y);
+                let children = hienthinoidung.children.filter(e => e.name == 'since04KEY');
+                for(let i = 0; i < children.length; i++) {
+                    children[i].removeChild(children[i].getChildByName('xanhle'));
                 }
+                for(let i = 0; i < children.length; i++) {
+
+                    if(children[i].x <= pointMenu.x && pointMenu.x <= children[i].x + children[i].width && children[i].y <= pointMenu.y && pointMenu.y <= children[i].y + children[i].height) {
+                        point = i;
+                        let width = children[i].width;
+                        let height = children[i].height;
+                        let background = new PIXI.Graphics();
+                        background.lineStyle(0, 0x000000, 1);
+                        background.beginFill(0xf8fe4a, 0.5);
+                        background.drawRoundedRect(0, 0, width, height, 0);
+                        background.endFill();
+                        background.name = "xanhle";
+                        children[i].addChild(background);
+                        let current = children[i];
+                        let event = self.getAllInteractiveChildren(current);
+                        if(event.length > 0) {
+                            background.interactive = true;
+                            background.cursor = 'pointer';
+                            background.on('pointerdown', () => {
+                                event[0].emit('pointerdown');
+                            });
+                            background.on('pointerup', () => {
+                                event[0].emit('pointerup');
+                            });
+                        }
+                    }
+                }
+
+            } else {
+                clearInterval(self.pcSettimeEntactive);
+                setTimeout(function() {
+                    clearInterval(self.pcSettimeEntactive);
+                    eventGame();
+                }, 200);
             }
         });
 

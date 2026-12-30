@@ -30,7 +30,6 @@ class profileView extends shopView {
             callback();
         });
     }
-
     snowlyText = (txt, size, falmily = 'fontchinh', color, edit = false, mw = 0, mh = 0) => {
         let text = new PIXI.Text(txt, {
             fontSize: size,
@@ -58,7 +57,7 @@ class profileView extends shopView {
         let wMin = 350;
         if(width < wMin) width = wMin;
         if(width > this.gameWidth) width = this.gameWidth * 1;
-        let background = this.snowlyGraphics(width, height, 0x0b1f3a, 0x42c5ff, 3);
+        let background = this.snowlyGraphics(width, height, 0xd9c8b3, 0x664400, 3);
         background.name = "Lớp BOX";
         this.box.visible = true;
 
@@ -105,21 +104,14 @@ class profileView extends shopView {
         let height = background.height * 0.15;
         let hMin = 85;
         if(height < hMin) height = hMin;
-        let head = this.snowlyGraphics(background.width * 0.98, height, 0x123e70, 0xffc857, 0);
+        let head = this.snowlyGraphics(background.width * 0.98, height, 0x977b55, 0x8d845b, 0);
         head.name = "Lớp BOX head";
         let close = this.snowlyImg('myTexture2dbtX-resources.assets-1494');
         close.width = head.width * 0.1;
         close.height = head.height * 0.4;
         close.x = head.width - close.width;
         head.addChild(close);
-        // Reliable close target for touch screens (including iPhone Safari).
-        // Use pointertap so the close action fires after a complete touch/click.
-        close.interactive = true;
-        close.buttonMode = true;
-        close.cursor = 'pointer';
-        close.hitArea = new PIXI.Rectangle(-12, -12, close.width + 24, close.height + 24);
-        close.on('pointertap', (event) => {
-            event?.stopPropagation?.();
+        this.snowlyEvent(close, () => {
             this.boxBaseClose();
         });
         return head;
@@ -135,9 +127,9 @@ class profileView extends shopView {
             let min = test * 0.2;
             let minM = test / list.length;
             if(min > minM) min = minM;
-            let button = this.snowlyGraphics(min, menu.height * 0.85, (element.onclick == name ? 0x18b6d2 : 0x17365d), 0x6c4a00, 2, 10)
+            let button = this.snowlyGraphics(min, menu.height * 0.85, (element.onclick == name ? 0xb8e9b1 : 0xffe6c8), 0x6c4a00, 2, 10)
             button.x = i * button.width + i * space;
-            let text = this.snowlyText(element.name, 16, 'fontchinh', 0xeaf6ff, true, button.width, button.height);
+            let text = this.snowlyText(element.name, 16, 'fontchinh', 0x555555, true, button.width, button.height);
             button.addChild(text);
             this.snowlyEvent(button, () => {
                 this.OpenBox(element.onclick);
@@ -149,9 +141,9 @@ class profileView extends shopView {
     }
 
     boxBaseMenuTXT = (head, text) => {
-        let menu = this.snowlyGraphics(head.width, head.height * 0.5, 0x0b1f3a, 0x42c5ff, 1);
+        let menu = this.snowlyGraphics(head.width, head.height * 0.5, 0xd9c8b3, 0xcd5e0c, 1);
 
-        let txt = this.snowlyText(text, 16, 'fontchinh', 0xeaf6ff, true, menu.width, menu.height);
+        let txt = this.snowlyText(text, 16, 'fontchinh', 0x532905, true, menu.width, menu.height);
 
         menu.addChild(txt);
 
@@ -162,7 +154,7 @@ class profileView extends shopView {
     }
 
     boxBaseMenu = (head, name, list) => {
-        let menu = this.snowlyGraphics(head.width, head.height * 0.5, 0x0b1f3a, 0xffc857, 0);
+        let menu = this.snowlyGraphics(head.width, head.height * 0.5, 0xd9c8b3, 0x8d845b, 0);
         menu.addChild(this.boxCreateMenu(menu, name, list));
 
         menu.x = head.width / 2 - menu.width / 2;
@@ -172,10 +164,10 @@ class profileView extends shopView {
     }
 
     boxBaseFoot = (head, backgr) => {
-        let foot = this.snowlyGraphics(backgr.width * 0.985, head.height * 0.2, 0x102b4c, 0x42c5ff, 2)
+        let foot = this.snowlyGraphics(backgr.width * 0.985, head.height * 0.2, 0xb39e83, 0x664400, 2)
         foot.name = "1235"
         foot.y = backgr.height * 0.995 - foot.height;
-        let pt50 = this.snowlyGraphics(foot.width * 0.5, foot.height * 0.80, 0x102b4c, 0xffc857, 0);
+        let pt50 = this.snowlyGraphics(foot.width * 0.5, foot.height * 0.80, 0xb39e83, 0x8d845b, 0);
         let ContainerVang = new PIXI.Container();
         let vang = this.snowlyImg('930');
         vang.width = foot.height * 0.8;
@@ -186,7 +178,7 @@ class profileView extends shopView {
         ContainerVang.x = pt50.width / 2 - ContainerVang.width / 2;
         pt50.addChild(ContainerVang);
         pt50.y = foot.height / 2 - pt50.height / 2;
-        let pt50_ = this.snowlyGraphics(foot.width * 0.5, foot.height * 0.80, 0x102b4c, 0xffc857, 0);
+        let pt50_ = this.snowlyGraphics(foot.width * 0.5, foot.height * 0.80, 0xb39e83, 0x8d845b, 0);
         let ContainerXu = new PIXI.Container();
         let xu = this.snowlyImg('932');
         xu.width = foot.height * 0.8;
@@ -208,7 +200,7 @@ class profileView extends shopView {
         let tinhhead = 0;
         tinhhead = background.height * 0.99 - head.height - menu.height;
         tinhhead -= head.height * 0.2;
-        let body = this.snowlyGraphics(head.width, tinhhead, 0x0b1f3a, 0x42c5ff, 1);
+        let body = this.snowlyGraphics(head.width, tinhhead, 0xd9c8b3, 0xcd5e0c, 1);
         body.y = menu.y + menu.height;
         return body;
     }
@@ -420,10 +412,10 @@ class profileView extends shopView {
 
         for(let i = 0; i < arrayMenu.length; i++) {
             let slot = new PIXI.Graphics();
-            slot.lineStyle(1, 0x0b1f3a, 1);
+            slot.lineStyle(1, 0xd9c8b3, 1);
             slot.name = "since04KEY";
 
-            slot.beginFill(0x17365d, 1);
+            slot.beginFill(0xe6ded1, 1);
             slot.drawRoundedRect(0, 0, slotwidth, slotheight, 0);
             slot.endFill();
             slot.y = i * slotheight * 1.09;
@@ -431,7 +423,7 @@ class profileView extends shopView {
 
             let slot_text = new PIXI.Text(arrayMenu[i].name, {
                 fontSize: 14,
-                fill: 0xffffff,
+                fill: 0x684323,
                 fontFamily: 'fontchinh',
                 wordWrap: true,
                 wordWrapWidth: slotwidth,
@@ -564,8 +556,8 @@ class profileView extends shopView {
             skillContainer.y = iShow * slotheight * 1.1;
 
             let skillBackground = new PIXI.Graphics();
-            skillBackground.lineStyle(1, 0x0b1f3a, 1);
-            skillBackground.beginFill(0x0b1f3a, 0.5);
+            skillBackground.lineStyle(1, 0xd9c8b3, 1);
+            skillBackground.beginFill(0xd9c8b3, 0.5);
             skillBackground.drawRoundedRect(0, 0, slotwidth, slotheight, 0);
             skillBackground.endFill();
             skillContainer.addChild(skillBackground);
@@ -591,7 +583,7 @@ class profileView extends shopView {
 
             let skillTab20 = new PIXI.Graphics();
             skillTab20.lineStyle(1, 0xff9410, 1);
-            skillTab20.beginFill(0x0b1f3a, 0.5);
+            skillTab20.beginFill(0xd9c8b3, 0.5);
             skillTab20.drawRoundedRect(0, 0, slotwidth * 0.15, slotheight, 1);
             skillTab20.endFill();
             skillBackground.addChild(skillTab20);
@@ -605,8 +597,8 @@ class profileView extends shopView {
 
 
             let SkillTab85 = new PIXI.Graphics();
-            SkillTab85.lineStyle(1, 0x17365d, 1);
-            SkillTab85.beginFill(0x17365d, 0.5);
+            SkillTab85.lineStyle(1, 0xe6ded1, 1);
+            SkillTab85.beginFill(0xe6ded1, 0.5);
             SkillTab85.drawRoundedRect(slotwidth * 0.17, 0, slotwidth * 0.83, slotheight, 0);
             SkillTab85.endFill();
             skillBackground.addChild(SkillTab85);
@@ -652,7 +644,7 @@ class profileView extends shopView {
 
             let skillDes = new PIXI.Text(mota, {
                 fontSize: 12,
-                fill: 0xf1f7ff,
+                fill: 0x005325,
                 fontFamily: 'fontchinh',
 
             });
@@ -777,14 +769,14 @@ class profileView extends shopView {
 
             let ItemBG = new PIXI.Graphics();
 
-            ItemBG.lineStyle(1, 0x0b1f3a, 1);
-            ItemBG.beginFill(0x0b1f3a, 0.5);
+            ItemBG.lineStyle(1, 0xd9c8b3, 1);
+            ItemBG.beginFill(0xd9c8b3, 0.5);
             ItemBG.drawRoundedRect(0, 0, listItem.maxWight, listItem.maxHeight, 0);
             ItemBG.endFill();
 
             let BgBolderAvatar = new PIXI.Graphics();
-            BgBolderAvatar.lineStyle(1, 0x0b1f3a, 1);
-            BgBolderAvatar.beginFill(0x123e70, 1);
+            BgBolderAvatar.lineStyle(1, 0xd9c8b3, 1);
+            BgBolderAvatar.beginFill(0x977b55, 1);
             BgBolderAvatar.drawRoundedRect(0, 0, listItem.maxWight * 0.15, listItem.maxHeight, 0);
             BgBolderAvatar.endFill();
             BgBolderAvatar.x = 0;
@@ -792,8 +784,8 @@ class profileView extends shopView {
 
 
             let BgBolderInfo = new PIXI.Graphics();
-            BgBolderInfo.lineStyle(1, 0x0b1f3a, 1);
-            BgBolderInfo.beginFill(0x17365d, 1);
+            BgBolderInfo.lineStyle(1, 0xd9c8b3, 1);
+            BgBolderInfo.beginFill(0xe6ded1, 1);
             BgBolderInfo.drawRoundedRect(slotwidth*0.16, 0, listItem.maxWight * 0.84, listItem.maxHeight, 0);
             BgBolderInfo.endFill();
 
@@ -813,13 +805,13 @@ class profileView extends shopView {
                         BgBolderAvatar.addChild(showImgItem);
 
 
-                        let showInfoItem = this.snowlyText(inItem.name, 16, 'fontchinh', 0xf1f7ff, false, BgBolderInfo.width, BgBolderInfo.height);
+                        let showInfoItem = this.snowlyText(inItem.name, 16, 'fontchinh', 0x005325, false, BgBolderInfo.width, BgBolderInfo.height);
                         showInfoItem.resolution = 2;
                         showInfoItem.x = BgBolderInfo.getBounds().x + BgBolderInfo.getBounds().width * 0.04;
                         showInfoItem.height = BgBolderInfo.height * 0.38;
                         showInfoItem.y = 0 + BgBolderInfo.height * 0.1;
 
-                        let showDesItem = this.snowlyText(inItem.mota, 14, 'fontchinh', 0x55d6ff, false, BgBolderInfo.width, BgBolderInfo.height);
+                        let showDesItem = this.snowlyText(inItem.mota, 14, 'fontchinh', 0x0683fd, false, BgBolderInfo.width, BgBolderInfo.height);
                         showDesItem.resolution = 2;
                         showDesItem.x = BgBolderInfo.getBounds().x + BgBolderInfo.getBounds().width * 0.04;
                         showDesItem.height = BgBolderInfo.height * 0.38;
@@ -877,14 +869,14 @@ class profileView extends shopView {
 
             let ItemBG = new PIXI.Graphics();
 
-            ItemBG.lineStyle(1, 0x0b1f3a, 1);
-            ItemBG.beginFill(0x0b1f3a, 0.5);
+            ItemBG.lineStyle(1, 0xd9c8b3, 1);
+            ItemBG.beginFill(0xd9c8b3, 0.5);
             ItemBG.drawRoundedRect(0, 0, listItem.maxWight, listItem.maxHeight, 0);
             ItemBG.endFill();
 
             let BgBolderAvatar = new PIXI.Graphics();
-            BgBolderAvatar.lineStyle(1, 0x0b1f3a, 1);
-            BgBolderAvatar.beginFill(0x102b4c, 1);
+            BgBolderAvatar.lineStyle(1, 0xd9c8b3, 1);
+            BgBolderAvatar.beginFill(0xb39e83, 1);
             BgBolderAvatar.drawRoundedRect(0, 0, listItem.maxWight * 0.15, listItem.maxHeight, 0);
             BgBolderAvatar.endFill();
             BgBolderAvatar.x = 0;
@@ -892,8 +884,8 @@ class profileView extends shopView {
 
 
             let BgBolderInfo = new PIXI.Graphics();
-            BgBolderInfo.lineStyle(1, 0x0b1f3a, 1);
-            BgBolderInfo.beginFill(0x1d416b, 1);
+            BgBolderInfo.lineStyle(1, 0xd9c8b3, 1);
+            BgBolderInfo.beginFill(0xeeebe6, 1);
             BgBolderInfo.drawRoundedRect(slotwidth*0.16, 0, listItem.maxWight * 0.84, listItem.maxHeight, 0);
             BgBolderInfo.endFill();
 
@@ -934,7 +926,7 @@ class profileView extends shopView {
 
                         let showInfoItem = new PIXI.Text(inItem.name, {
                             fontSize: 16,
-                            fill: 0xf1f7ff,
+                            fill: 0x005325,
                             fontFamily: 'fontchinh',
                             wordWrap: true,
 
@@ -948,7 +940,7 @@ class profileView extends shopView {
 
                         let showDesItem = new PIXI.Text(inItem.mota, {
                             fontSize: 14,
-                            fill: 0x55d6ff,
+                            fill: 0x0683fd,
                             fontFamily: 'fontchinh',
                             wordWrap: true,
 

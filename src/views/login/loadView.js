@@ -138,20 +138,12 @@ class loadingView extends WarningViewclass {
                     // dùng promise all cho nhanh
 
                     let runPromise = (name,url) => {
-                        return new Promise((resolve) => {
-                            try {
-                                let font = new FontFace(name, 'url('+url+')');
-                                font.load().then((loaded_face) => {
-                                    document.fonts.add(loaded_face);
-                                    resolve(true);
-                                }).catch((error) => {
-                                    console.warn('Không tải được font '+name+', sẽ dùng font thay thế:', error);
-                                    resolve(false);
-                                });
-                            } catch (error) {
-                                console.warn('Lỗi font '+name+', sẽ dùng font thay thế:', error);
-                                resolve(false);
-                            }
+                        return new Promise((resolve,reject) => {
+                            let font = new FontFace(name, 'url('+url+')');
+                            font.load().then((loaded_face) => {
+                                document.fonts.add(loaded_face);
+                                resolve();
+                            });
                         });
                     }
 
@@ -160,12 +152,9 @@ class loadingView extends WarningViewclass {
                     for(let i in data) {
                         array.push(runPromise(data[i].name,data[i].url));
                     }
-                    Promise.all(array).then(() => {
+                    Promise.all(array).then((loaded_face) => {
                         this.packageCombo(txt,time);
                         console.log('LoadFont ('+data.length+') packge : ' + (Date.now() - time) + 'ms');
-                    }).catch((error) => {
-                        console.error('Lỗi khi tải font:', error);
-                        this.packageCombo(txt,time);
                     });
 
                 }
@@ -255,8 +244,8 @@ class loadingView extends WarningViewclass {
                 this.loadGame.addChild(madeWith);
                 madeWith.alpha = 0;
                 TweenMax.to(madeWith, 1, { alpha: 1, onComplete: () => {
-                    self.ObjectCreatePageLoading();
-                    // Đã bỏ màn hình WARNING, chuyển thẳng sang tải game.
+                    self.WarningViewController();
+                    //self.ObjectCreatePageLoading();
                     
                 }});
             });
