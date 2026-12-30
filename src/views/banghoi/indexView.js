@@ -44,7 +44,7 @@ export default class PtIndexView extends chatViewPT {
     boxNewBangHoi = () => {
         let my = this.my;
         this.banghoi.tinnhan = 0;
-        if(my.skin.bangID <=0) return this.indexNoJoinPT();
+        if(!my || !my.skin || Number(my.skin.bangID) <= 0) return this.indexNoJoinPT();
 
 
         this.closeBox();
@@ -101,7 +101,8 @@ export default class PtIndexView extends chatViewPT {
         let slotheight = head.width * 0.15;
         slotheight = slotheight > 50 ? 50 : slotheight;
 
-        let menuBox = [{name : "Chat\nBang", function : 'oepnChatPTView'}, {name : 'Thành\nviên'+(this.banghoi.xinvao.length >=1 ? '('+this.banghoi.xinvao.length+')' : ''), function : 'boxPTMenber'}];
+        let pendingMembers = Array.isArray(this.banghoi.xinvao) ? this.banghoi.xinvao.length : 0;
+        let menuBox = [{name : "Chat\nBang", function : 'oepnChatPTView'}, {name : 'Thành\nviên'+(pendingMembers >= 1 ? '('+pendingMembers+')' : ''), function : 'boxPTMenber'}];
 
         let box1 = new PIXI.Container();
         hienthinoidung.addChild(box1);
@@ -151,11 +152,12 @@ export default class PtIndexView extends chatViewPT {
         box2.addChild(txt);
 
         // sort DESC time
-        this.banghoi.chat.sort((a,b) => {
+        let bangChat = Array.isArray(this.banghoi.chat) ? this.banghoi.chat : [];
+        bangChat.sort((a,b) => {
             return b.time - a.time;
         });
 
-        this.banghoi.chat.forEach((element,i) => {
+        bangChat.forEach((element,i) => {
 
 
             let background = new PIXI.Graphics();
@@ -165,7 +167,8 @@ export default class PtIndexView extends chatViewPT {
             background.y = box2.y + box2.height + slotheight * i + slotheight * 0.1 * i;
 
             let color = 'black';
-            let menber = this.banghoi.menber.find(e => e.id == element.uid);
+            let menberList = Array.isArray(this.banghoi.menber) ? this.banghoi.menber : [];
+            let menber = menberList.find(e => e.id == element.uid);
             if(menber) {
                 if(menber.right == 2) color = 'red';
                 if(menber.right == 1) color = 'green';
