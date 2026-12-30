@@ -534,3 +534,11 @@ html,body,#desktop,#window.window,#game.window-content{
 </style>
 
 </html>
+<style id="dragon-viewport-hard-fix">
+html,body{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important}
+#desktop{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important}
+#window.window{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;border:0!important;overflow:hidden!important}
+#game.window-content{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important}
+#game canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;display:block!important}
+@supports not (height:100dvh){html,body,#desktop,#window.window,#game.window-content{height:100vh!important;min-height:100vh!important}}
+</style>
