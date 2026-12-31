@@ -68,6 +68,13 @@ export default class createPTView extends PtIndexView {
 
     createPTViewBox = (name = '', iconChoose = -1) => {
         this.closeBox();
+        this.notice('Bang hội đã được gỡ khỏi trò chơi.');
+        return;
+    }
+
+    /* Guild creation UI disabled below. */
+    createPTViewBoxLegacy = (name = '', iconChoose = -1) => {
+        this.closeBox();
         let background = this.boxBaseBackground();
         this.box.addChild(background);
 
