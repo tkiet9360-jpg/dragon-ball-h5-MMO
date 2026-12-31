@@ -8,7 +8,6 @@ class SnowlyVnBoxClass extends snowlyvnBoxShop {
             {name : "Nhiệm vụ", onclick : 'nhiemvu'},
             {name : "Hành trang", onclick : 'hanhtrang'},
             {name : "Kỹ năng", onclick : 'kynang'},
-            {name : "Bang hội", onclick : 'banghoi'},
             {name : "Chức năng", onclick : 'chucnang'},
         ];
     }
