@@ -94,20 +94,20 @@ class guestView extends loadingView {
 
 
     CreateLogo = (width) => {
-        let txt = "Dragon Ball";
+        let txt = "KIỆT DRAGON BALL";
         let logoc = new PIXI.Container();
         let logo = new PIXI.Text(txt, new PIXI.TextStyle({
             fontFamily: 'Itim-Regular',
 
             fontSize: 40,
-            fill: 0xfb9d63,
+            fill: 0xffd36b,
             fontWeight: 'bold',
 
         }));
 
         logo.resolution = 2;
-        logo.style.stroke = '#591327';
-        logo.style.strokeThickness = 10;
+        logo.style.stroke = '#4b1b12';
+        logo.style.strokeThickness = 8;
        
         let set = {
             x: 300,
@@ -117,20 +117,20 @@ class guestView extends loadingView {
         logo.width = logo.width > set.x ? set.x : logo.width;
         logo.width = logo.width > this.gameWidth * 0.5 ? this.gameWidth * 0.5 : logo.width;
 
-        let txt2 = 'Online H5';
+        let txt2 = 'H5 ONLINE • WATCH YOUR POWER';
         let logo2 = new PIXI.Text(txt2, new PIXI.TextStyle({
             fontFamily: 'PottaOne-Regular',
             fontSize: 20,
 
-            fill: 0x59c269,
+            fill: 0x9de8ff,
             fontWeight: 'bold',
 
         }));
         logo2.resolution = 2;
-        logo2.style.stroke = '#3c4b24';
+        logo2.style.stroke = '#14283e';
         logo2.style.strokeThickness = 6;
         logo2.style.dropShadow = true;
-        logo2.style.dropShadowColor = '#3c4b24';
+        logo2.style.dropShadowColor = '#14283e';
         logo2.style.dropShadowBlur = 2;
         logo2.style.dropShadowAngle = Math.PI / 10;
         logo2.style.dropShadowDistance = 3;
@@ -165,8 +165,8 @@ class guestView extends loadingView {
 
         let background = new PIXI.Graphics();
         this.guestContainer.addChild(background);
-        background.beginFill(0xfee4c6, 0);
-        background.lineStyle(0.0001, 0x6c4a00, 1);
+        background.beginFill(0x10243b, 0.94);
+        background.lineStyle(3, 0xe9bd65, 1);
 
         let set = {
             x: 500,
@@ -175,12 +175,12 @@ class guestView extends loadingView {
         let bW = this.gameWidth * 1;
         bW = bW > set.x ? set.x : bW;
         bW = bW > this.gameWidth * 0.8 ? this.gameWidth * 0.8 : bW;
-        let bH = this.gameHeight * 1;
+        let bH = this.gameHeight * 0.62;
         bH = bH > set.y ? set.y : bH;
-        bH = bH > this.gameHeight * 0.5 ? this.gameHeight * 0.5 : bH;
+        bH = bH > this.gameHeight * 0.62 ? this.gameHeight * 0.62 : bH;
 
 
-        background.drawRoundedRect(0, 0, bW, bH, 10);
+        background.drawRoundedRect(0, 0, bW, bH, 18);
         background.endFill();
 
         let TxtCreateBy = new PIXI.Text('SourceCode', {
@@ -247,12 +247,12 @@ class guestView extends loadingView {
 
         for(let i = 0; i < array.length; i++) {
             let button = new PIXI.Graphics();
-            button.beginFill(0xe37d3a, 1);
-            button.lineStyle(3, 0x6b1d28, 1);
+            button.beginFill(i === 0 ? 0xe8b84f : 0x254565, 1);
+            button.lineStyle(2, i === 0 ? 0xffe7a0 : 0x86b5d5, 1);
 
             let set = {
                 x: background.width * 0.7,
-                y: background.height * 0.2,
+                y: background.height * 0.145,
             };
 
             let bw = background.width * 1;
@@ -261,12 +261,12 @@ class guestView extends loadingView {
 
             let bh = background.height * 1;
             bh = bh > set.y ? set.y : bh;
-            bh = bh > background.height * 0.5 ? background.height * 0.5 : bh;
+            bh = bh > background.height * 0.145 ? background.height * 0.145 : bh;
 
-            button.drawRoundedRect(0, 0, bw, bh, 10);
+            button.drawRoundedRect(0, 0, bw, bh, 13);
             button.endFill();
             button.x = background.width / 2 - button.width / 2;
-            button.y = (i * (button.height + 10));
+            button.y = (i * (button.height + 9)) + background.height * 0.06;
             button.name = array[i].action;
             button.interactive = true;
             button.cursor = 'pointer';
@@ -283,8 +283,8 @@ class guestView extends loadingView {
             listbutton.addChild(button);
 
             let text = new PIXI.Text(array[i].name, {
-                fontSize: 18,
-                fill: 0x532905,
+                fontSize: 17,
+                fill: i === 0 ? 0x2b1a08 : 0xf1f6ff,
                 fontFamily: 'fontchinh',
                 align: "center",
                 wordWrap: true,
@@ -298,13 +298,13 @@ class guestView extends loadingView {
         }
 
         background.x = this.gameWidth / 2 - background.width / 2;
-        background.y = (this.gameHeight - (this.gameHeight * 0.3)) / 2;
+        background.y = (this.gameHeight - background.height) / 2 + this.gameHeight * 0.07;
 
         if(background.y + background.height > this.gameHeight) background.y = this.gameHeight - background.height - 10;
 
         let logo = this.CreateLogo(background.width);
         logo.x = background.width / 2 - logo.width / 2;
-        logo.y = listbutton.y - logo.height;
+        logo.y = listbutton.y - logo.height - 10;
         background.addChild(logo);
 
         let desc = new PIXI.Text('*:Trò chơi là đồ án của sinh viên Công nghệ thông tin. Trò chơi là dạng mã nguồn mở (được chia sẻ cho mọi người cùng học, tham gia đóng góp). Chức năng nạp tiền sử dụng để duy trì cho dự án, không mục đích kinh doanh.', {
