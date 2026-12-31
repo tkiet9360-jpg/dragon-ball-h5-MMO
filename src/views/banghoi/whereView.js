@@ -11,6 +11,13 @@ export default class ptWhereWho extends menberPTGuestView {
 
 
     indexNoJoinPT = () => {
+        this.closeBox();
+        this.notice('Bang hội đã được gỡ khỏi trò chơi.');
+        return;
+    }
+
+    /* Guild UI disabled below. */
+    indexNoJoinPTLegacy = () => {
         if(this.banghoi.random.length <=0) 
         {
             this.to(-33,{
