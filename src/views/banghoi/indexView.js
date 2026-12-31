@@ -41,7 +41,14 @@ export default class PtIndexView extends chatViewPT {
     }
 
 
-    boxNewBangHoi = () => {
+        boxNewBangHoi = () => {
+        this.closeBox();
+        this.notice('Bang hội đã được gỡ khỏi trò chơi.');
+        return;
+    }
+
+    /* Guild UI disabled below. */
+    boxNewBangHoiLegacy = () => {
         let my = this.my;
         if (!this.banghoi || typeof this.banghoi !== 'object') this.banghoi = {};
         this.banghoi.info = this.banghoi.info && typeof this.banghoi.info === 'object' ? this.banghoi.info : {};
