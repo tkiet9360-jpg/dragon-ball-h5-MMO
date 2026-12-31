@@ -508,74 +508,7 @@ class ioOnly extends ioMethod {
         });
 
 
-        this.ws.on("ngaunhienbanghoi", (data) => {
-            this.banghoi.random = data;
-            this.indexNoJoinPT();
-        });
-
-        this.ws.on("banghoi", (data) => {
-            this.banghoi.info = data.info;
-            this.banghoi.name = data.name;
-            this.banghoi.menber = data.menber;
-            this.banghoi.chat = data.chat;
-            this.banghoi.xinvao = data.xinvao;
-        });
-
-        this.ws.on("chatPT", (data) => {
-            this.banghoi.chat.push(data);
-            if(this.box.getChildByName("banghoi_open") != null) 
-            {
-                this.boxNewBangHoi();
-            }
-            else 
-            {
-                this.banghoi.tinnhan++;
-            }
-        });
-
-        this.ws.on("lammoibanghoi", () => {
-            this.to(-33,{
-                type : 'me',
-            })
-    
-        });
-        
-        this.ws.on("bangxin", (data) => {
-            this.banghoi.xinvao = data;
-        });
-
-        this.ws.on("openduyetmen", () => {
-            this.boxPTMenberXin();
-            this.deleteNotice();
-        });
-
-
-        this.ws.on("outbanghoi", () => {
-            this.boxNewBangHoi();
-            this.deleteNotice();
-        });
-
-        this.ws.on("phongphosuccess", () => {
-            this.deleteNotice();
-            this.boxPTMenber();
-        });
-
-        this.ws.on("roisocketbang", (id) => {
-            this.to(-33,{
-                type : 'leave',
-                id : id,
-            })
-        });
-
-        this.ws.on("moi_jo_PT", (data) => {
-            this.PT_Loi_Moi_Vao_bang(data.name,data.bang)
-        });
-
-        this.ws.on("gianhapbangsuccess", () => {
-            this.chipi("Gia nhập bang hội thành công");
-            this.deleteNotice();
-        });
-
+        // Guild / bang hội feature removed from the client.
 
         this.ws.on("skin_map", (data) => {
             let my = this.getMy(data.id);
