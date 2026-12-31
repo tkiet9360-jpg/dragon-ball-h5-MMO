@@ -37,13 +37,17 @@ class Box extends detuView {
 
 
     clickButton(name) {
+        if(name === 'banghoi') {
+            this.notice('Bang hội đã được gỡ khỏi trò chơi.');
+            return;
+        }
         this.box.removeChildren();
         this.lastmenuOpen = name;
         if(name == 'detu' || name == 'thongtindetu') this.lastmenuOpen = 'hanhtrang';
         (name == 'hanhtrang') && this.boxNewBag();
         (name == 'nhiemvu') && this.boxNewNhiemVu();
         (name == 'kynang') && this.boxNewKyNang();
-        (name == 'banghoi') && this.boxNewBangHoi();
+
         (name == 'chucnang') && this.boxNewChucNang();
         (name == 'detu') && this.detuBoxInfo();
         (name == 'trangthai') && this.detuSatus();
