@@ -298,11 +298,6 @@ export default class playerView extends previewShopView {
                 action: 'giaodich',
         }, 
 
-        {
-            name: 'Mời vào bang',
-            action: 'moipt',
-    }
-
     ];
 
         for(let i = 0; i < arrayMenu.length; i++) {
