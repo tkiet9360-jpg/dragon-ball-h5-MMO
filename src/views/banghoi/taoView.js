@@ -40,30 +40,10 @@ export default class createPTView extends PtIndexView {
     }
 
 
-    sendCreatePT = (name, icon) => {
-        if(name.length <=3 || name.length >= 20) {
-            this.notice('Tên bang phải từ 3 đến 20 ký tự');
-            return;
-        }
-        if(icon == -1) {
-            this.notice('Bạn chưa chọn biểu tượng');
-            return;
-        }
-        let my = this.my;
-        let base_icon = this.base_co.find(e => e.id == icon);
-        if(my.tien[base_icon.type == 1 ? 'vang' : 'zeni'] < base_icon.cost) {
-            this.notice('Bạn không đủ ' + (base_icon.type == 1 ? 'vàng' : 'ngọc xanh') + ' để tạo bang');
-            return;
-        }
-
-        this.await();
-
-        this.to(-33,{
-            type : 'create',
-            name : name,
-            iconID : icon,
-        })
-
+    sendCreatePT = () => {
+        this.closeBox();
+        this.notice('Bang hội đã được gỡ khỏi trò chơi.');
+        return;
     }
 
     createPTViewBox = (name = '', iconChoose = -1) => {
